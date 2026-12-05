@@ -1,0 +1,186 @@
+openapi: 3.0.3
+info:
+  title: Lantern Library API
+  version: 1.4.0
+  description: Fictional lending library API used as a synthetic example. Not a real service.
+servers:
+  - url: https://api.example.com/v1
+  - url: https://sandbox.example.test/v1
+security:
+  - apiKey: []
+paths:
+  /books:
+    get:
+      operationId: listBooks
+      parameters:
+        - name: genre
+          in: query
+          schema:
+            type: string
+            enum: [fiction, history, science]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - $ref: '#/components/parameters/TraceId'
+      responses:
+        '200':
+          description: A page of books
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+    post:
+      operationId: createBook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookInput'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/BookInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '400':
+          description: Bad input
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/common.yaml#/Error'
+  /books/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getBook
+      responses:
+        '200':
+          description: One book
+          headers:
+            ETag:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '404':
+          description: Not found
+    delete:
+      operationId: deleteBook
+      responses:
+        '204':
+          description: Deleted
+  /loans:
+    post:
+      operationId: createLoan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [bookId]
+              properties:
+                bookId:
+                  type: string
+                days:
+                  type: integer
+                  maximum: 28
+                note:
+                  type: string
+                  maxLength: 500
+      responses:
+        '201':
+          description: Loan created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Loan'
+  /members/{memberId}/fines:
+    get:
+      operationId: listFines
+      parameters:
+        - name: memberId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Fines
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: 'schemas/common.yaml#/Money'
+components:
+  parameters:
+    TraceId:
+      name: X-Trace-Id
+      in: header
+      schema:
+        type: string
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+  schemas:
+    Book:
+      type: object
+      required: [id, title, status]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        isbn10:
+          type: string
+        status:
+          type: string
+          enum: [available, on_loan]
+        pages:
+          type: integer
+        related:
+          type: array
+          items:
+            $ref: '#/components/schemas/Book'
+    BookInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          maxLength: 200
+        pages:
+          type: integer
+    Loan:
+      type: object
+      required: [id, bookId, due]
+      properties:
+        id:
+          type: string
+        bookId:
+          type: string
+        due:
+          type: string
+          format: date
+        fee:
+          type: integer
+          nullable: true

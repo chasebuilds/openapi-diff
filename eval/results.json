@@ -1,0 +1,309 @@
+{
+  "seed": 7,
+  "bases": 30,
+  "mutations": 47,
+  "cases": 1410,
+  "rule_classes": {
+    "not-modeled": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 30,
+      "precision": null,
+      "recall": 0.0
+    },
+    "parameters": {
+      "tp": 120,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "paths": {
+      "tp": 120,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "request-body": {
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "responses": {
+      "tp": 90,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "schemas": {
+      "tp": 510,
+      "fp": 150,
+      "fn": 30,
+      "precision": 0.7727272727272727,
+      "recall": 0.9444444444444444
+    },
+    "security": {
+      "tp": 120,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "servers": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "ci_gate": {
+    "tp": 630,
+    "fp": 30,
+    "fn": 60,
+    "tn": 690,
+    "precision": 0.9545454545454546,
+    "recall": 0.9130434782608695
+  },
+  "by_mutation": {
+    "remove path": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "remove operation": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "add path": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "rename operationId": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "add required query param": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "add optional query param": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "param becomes required": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "param moves query to header": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "request enum value removed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "request maximum tightened": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "request maximum loosened": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "required request property added": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "optional request property added": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "request media type swapped": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "request body becomes optional": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "response property removed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "response enum value added": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "response type changed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "response integer widened to number": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "response nullable added": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "response required removed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "success status code changed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "error status added": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "response media type removed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "security alternative replaced": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "security alternative added": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "api key header renamed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "server removed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "request additionalProperties closed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "response oneOf variant added": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "request pattern added": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "response format changed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "request default changed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "authentication made optional": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "request property removed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "labeled"
+    },
+    "reorder paths and keys": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "safe"
+    },
+    "add descriptions and examples": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "safe"
+    },
+    "inline a $ref": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "safe"
+    },
+    "extract inline schema to component": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "safe"
+    },
+    "rename path parameter": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "safe"
+    },
+    "migrate 3.0 to 3.1 with equivalent schemas": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "safe"
+    },
+    "header name case changed": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "safe"
+    },
+    "schema moved to an external file": {
+      "cases": 30,
+      "exact": 30,
+      "kind": "safe"
+    },
+    "allOf refactor with the same fields": {
+      "cases": 30,
+      "exact": 0,
+      "kind": "hard"
+    },
+    "discriminator mapping changed": {
+      "cases": 30,
+      "exact": 0,
+      "kind": "hard"
+    },
+    "inline oneOf variants reordered": {
+      "cases": 30,
+      "exact": 0,
+      "kind": "hard"
+    },
+    "3.1 $ref sibling tightens maxLength": {
+      "cases": 30,
+      "exact": 0,
+      "kind": "hard"
+    }
+  }
+}

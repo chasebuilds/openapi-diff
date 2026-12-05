@@ -1,0 +1,19 @@
+# Shared schemas for the fictional Lantern Library API (synthetic example).
+Error:
+  type: object
+  required: [code, message]
+  properties:
+    code:
+      type: string
+    message:
+      type: string
+Money:
+  type: object
+  required: [amount, currency]
+  properties:
+    amount:
+      type: integer
+      minimum: 0
+    currency:
+      type: string
+      enum: [USD, EUR]

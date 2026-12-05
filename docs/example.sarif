@@ -1,0 +1,3108 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "openapi-diff",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "path-removed",
+              "name": "PathRemoved",
+              "shortDescription": {
+                "text": "Path removed"
+              },
+              "fullDescription": {
+                "text": "Every client calling this path gets a 404."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "paths",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "path-added",
+              "name": "PathAdded",
+              "shortDescription": {
+                "text": "Path added"
+              },
+              "fullDescription": {
+                "text": "New surface; existing clients are unaffected."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "paths",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "operation-removed",
+              "name": "OperationRemoved",
+              "shortDescription": {
+                "text": "Operation removed"
+              },
+              "fullDescription": {
+                "text": "Clients calling this method get 404 or 405."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "paths",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "operation-added",
+              "name": "OperationAdded",
+              "shortDescription": {
+                "text": "Operation added"
+              },
+              "fullDescription": {
+                "text": "New surface; existing clients are unaffected."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "paths",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "operation-id-changed",
+              "name": "OperationIdChanged",
+              "shortDescription": {
+                "text": "operationId changed or removed"
+              },
+              "fullDescription": {
+                "text": "Generated SDKs name methods after operationId, so regenerating renames the method."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "paths",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "operation-deprecated",
+              "name": "OperationDeprecated",
+              "shortDescription": {
+                "text": "Operation marked deprecated"
+              },
+              "fullDescription": {
+                "text": "A warning, not a change in behavior."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "paths",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "param-removed",
+              "name": "ParamRemoved",
+              "shortDescription": {
+                "text": "Parameter removed"
+              },
+              "fullDescription": {
+                "text": "Clients still send it; the server may ignore it or reject the request."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "parameters",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "param-added-required",
+              "name": "ParamAddedRequired",
+              "shortDescription": {
+                "text": "Required parameter added"
+              },
+              "fullDescription": {
+                "text": "Existing clients do not send it, so their requests fail validation."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "parameters",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "param-added-optional",
+              "name": "ParamAddedOptional",
+              "shortDescription": {
+                "text": "Optional parameter added"
+              },
+              "fullDescription": {
+                "text": "Existing clients keep working."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "parameters",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "param-became-required",
+              "name": "ParamBecameRequired",
+              "shortDescription": {
+                "text": "Parameter became required"
+              },
+              "fullDescription": {
+                "text": "Clients that omitted it now fail validation."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "parameters",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "param-became-optional",
+              "name": "ParamBecameOptional",
+              "shortDescription": {
+                "text": "Parameter became optional"
+              },
+              "fullDescription": {
+                "text": "Clients that send it keep working."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "parameters",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "param-location-changed",
+              "name": "ParamLocationChanged",
+              "shortDescription": {
+                "text": "Parameter moved (for example query to header)"
+              },
+              "fullDescription": {
+                "text": "Clients send the value in the old place, where the server no longer reads it."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "parameters",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "param-style-changed",
+              "name": "ParamStyleChanged",
+              "shortDescription": {
+                "text": "Parameter style or explode changed"
+              },
+              "fullDescription": {
+                "text": "The wire format of arrays and objects changes, so existing serializers may not match."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "parameters",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "request-body-added-required",
+              "name": "RequestBodyAddedRequired",
+              "shortDescription": {
+                "text": "Required request body added"
+              },
+              "fullDescription": {
+                "text": "Existing clients send no body."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "request-body",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "request-body-added-optional",
+              "name": "RequestBodyAddedOptional",
+              "shortDescription": {
+                "text": "Optional request body added"
+              },
+              "fullDescription": {
+                "text": "Existing clients keep working."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "request-body",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "request-body-removed",
+              "name": "RequestBodyRemoved",
+              "shortDescription": {
+                "text": "Request body removed"
+              },
+              "fullDescription": {
+                "text": "Clients still send a body the server ignores."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "request-body",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "request-body-became-required",
+              "name": "RequestBodyBecameRequired",
+              "shortDescription": {
+                "text": "Request body became required"
+              },
+              "fullDescription": {
+                "text": "Clients that sent no body now fail."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "request-body",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "request-body-became-optional",
+              "name": "RequestBodyBecameOptional",
+              "shortDescription": {
+                "text": "Request body became optional"
+              },
+              "fullDescription": {
+                "text": "Clients that send it keep working."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "request-body",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "request-media-type-removed",
+              "name": "RequestMediaTypeRemoved",
+              "shortDescription": {
+                "text": "Request media type removed"
+              },
+              "fullDescription": {
+                "text": "Clients sending that content type get 415."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "request-body",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "request-media-type-added",
+              "name": "RequestMediaTypeAdded",
+              "shortDescription": {
+                "text": "Request media type added"
+              },
+              "fullDescription": {
+                "text": "New option for clients."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "request-body",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "response-success-status-removed",
+              "name": "ResponseSuccessStatusRemoved",
+              "shortDescription": {
+                "text": "Success (2xx) response removed"
+              },
+              "fullDescription": {
+                "text": "Clients that handled that status now see a different one."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "responses",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "response-error-status-removed",
+              "name": "ResponseErrorStatusRemoved",
+              "shortDescription": {
+                "text": "Non-success response removed"
+              },
+              "fullDescription": {
+                "text": "Error handlers for that status stop firing; usually harmless."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "responses",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "response-success-status-added",
+              "name": "ResponseSuccessStatusAdded",
+              "shortDescription": {
+                "text": "Success (2xx) response added"
+              },
+              "fullDescription": {
+                "text": "Clients that only expect the old success code may treat the new one as an error."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "responses",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "response-error-status-added",
+              "name": "ResponseErrorStatusAdded",
+              "shortDescription": {
+                "text": "Non-success response added"
+              },
+              "fullDescription": {
+                "text": "Documents an error the server could already return."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "responses",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "response-media-type-removed",
+              "name": "ResponseMediaTypeRemoved",
+              "shortDescription": {
+                "text": "Response media type removed"
+              },
+              "fullDescription": {
+                "text": "Clients asking for that content type get 406 or an unexpected format."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "responses",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "response-media-type-added",
+              "name": "ResponseMediaTypeAdded",
+              "shortDescription": {
+                "text": "Response media type added"
+              },
+              "fullDescription": {
+                "text": "New option for clients."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "responses",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "response-header-removed",
+              "name": "ResponseHeaderRemoved",
+              "shortDescription": {
+                "text": "Response header removed"
+              },
+              "fullDescription": {
+                "text": "Clients reading the header get nothing."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "responses",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "type-changed",
+              "name": "TypeChanged",
+              "shortDescription": {
+                "text": "Type changed"
+              },
+              "fullDescription": {
+                "text": "Values of the old type no longer validate or parse."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "type-widened",
+              "name": "TypeWidened",
+              "shortDescription": {
+                "text": "Type widened (for example integer to number)"
+              },
+              "fullDescription": {
+                "text": "Requests: more values accepted. Responses: clients may receive values their parser rejects. Request side: non-breaking. Response side: breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "type-narrowed",
+              "name": "TypeNarrowed",
+              "shortDescription": {
+                "text": "Type narrowed"
+              },
+              "fullDescription": {
+                "text": "Requests: values clients send may now be rejected. Responses: fewer shapes to handle. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "nullable-added",
+              "name": "NullableAdded",
+              "shortDescription": {
+                "text": "null now allowed"
+              },
+              "fullDescription": {
+                "text": "Requests: more values accepted. Responses: clients may crash on null. Request side: non-breaking. Response side: breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "nullable-removed",
+              "name": "NullableRemoved",
+              "shortDescription": {
+                "text": "null no longer allowed"
+              },
+              "fullDescription": {
+                "text": "Requests: clients sending null are rejected. Responses: fewer shapes to handle. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "property-removed",
+              "name": "PropertyRemoved",
+              "shortDescription": {
+                "text": "Property removed"
+              },
+              "fullDescription": {
+                "text": "Requests: clients still send it, which fails if additional properties are closed. Responses: clients reading it get nothing. Request side: potentially-breaking. Response side: breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "property-added",
+              "name": "PropertyAdded",
+              "shortDescription": {
+                "text": "Optional property added"
+              },
+              "fullDescription": {
+                "text": "Clients can ignore it."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "request-property-added-required",
+              "name": "RequestPropertyAddedRequired",
+              "shortDescription": {
+                "text": "Required property added to a request"
+              },
+              "fullDescription": {
+                "text": "Existing clients do not send it. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "required-added",
+              "name": "RequiredAdded",
+              "shortDescription": {
+                "text": "Property became required"
+              },
+              "fullDescription": {
+                "text": "Requests: clients that omitted it fail. Responses: a stronger guarantee. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "required-removed",
+              "name": "RequiredRemoved",
+              "shortDescription": {
+                "text": "Property became optional"
+              },
+              "fullDescription": {
+                "text": "Requests: looser. Responses: clients may read a field that is now missing. Request side: non-breaking. Response side: breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "enum-value-added",
+              "name": "EnumValueAdded",
+              "shortDescription": {
+                "text": "Enum value added"
+              },
+              "fullDescription": {
+                "text": "Requests: more values accepted. Responses: exhaustive switches in clients may miss the new value. Request side: non-breaking. Response side: potentially-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "enum-value-removed",
+              "name": "EnumValueRemoved",
+              "shortDescription": {
+                "text": "Enum value removed"
+              },
+              "fullDescription": {
+                "text": "Requests: clients sending it are rejected. Responses: fewer values to handle. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "enum-added",
+              "name": "EnumAdded",
+              "shortDescription": {
+                "text": "Enum restriction added"
+              },
+              "fullDescription": {
+                "text": "Requests: values outside the list are now rejected. Responses: fewer values to handle. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "enum-removed",
+              "name": "EnumRemoved",
+              "shortDescription": {
+                "text": "Enum restriction removed"
+              },
+              "fullDescription": {
+                "text": "Requests: looser. Responses: clients may receive values outside the old list. Request side: non-breaking. Response side: potentially-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "format-added",
+              "name": "FormatAdded",
+              "shortDescription": {
+                "text": "Format added"
+              },
+              "fullDescription": {
+                "text": "Requests: the server may start validating the format. Responses: a hint for clients. Request side: potentially-breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "format-removed",
+              "name": "FormatRemoved",
+              "shortDescription": {
+                "text": "Format removed"
+              },
+              "fullDescription": {
+                "text": "Requests: looser. Responses: clients relying on the format may get other strings. Request side: non-breaking. Response side: potentially-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "format-changed",
+              "name": "FormatChanged",
+              "shortDescription": {
+                "text": "Format changed"
+              },
+              "fullDescription": {
+                "text": "Values in the old format no longer match."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "constraint-tightened",
+              "name": "ConstraintTightened",
+              "shortDescription": {
+                "text": "Constraint tightened (min, max, length, pattern, items)"
+              },
+              "fullDescription": {
+                "text": "Requests: values clients send may now be rejected. Responses: fewer values to handle. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "constraint-loosened",
+              "name": "ConstraintLoosened",
+              "shortDescription": {
+                "text": "Constraint loosened"
+              },
+              "fullDescription": {
+                "text": "Requests: more values accepted. Responses: clients may receive values they reject. Request side: non-breaking. Response side: breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "constraint-changed",
+              "name": "ConstraintChanged",
+              "shortDescription": {
+                "text": "Constraint changed in a way that is neither tighter nor looser"
+              },
+              "fullDescription": {
+                "text": "A pattern or multipleOf change can accept and reject different values at once."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "additional-properties-restricted",
+              "name": "AdditionalPropertiesRestricted",
+              "shortDescription": {
+                "text": "Additional properties restricted"
+              },
+              "fullDescription": {
+                "text": "Requests: clients sending extra fields are rejected. Responses: no effect on clients. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "additional-properties-allowed",
+              "name": "AdditionalPropertiesAllowed",
+              "shortDescription": {
+                "text": "Additional properties allowed"
+              },
+              "fullDescription": {
+                "text": "Requests: looser. Responses: strict clients may reject unknown fields. Request side: non-breaking. Response side: potentially-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "composition-variant-added",
+              "name": "CompositionVariantAdded",
+              "shortDescription": {
+                "text": "oneOf/anyOf variant added"
+              },
+              "fullDescription": {
+                "text": "Requests: more shapes accepted. Responses: clients may not handle the new shape. Request side: non-breaking. Response side: potentially-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "composition-variant-removed",
+              "name": "CompositionVariantRemoved",
+              "shortDescription": {
+                "text": "oneOf/anyOf variant removed"
+              },
+              "fullDescription": {
+                "text": "Requests: clients sending that shape are rejected. Responses: fewer shapes. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "allof-member-added",
+              "name": "AllofMemberAdded",
+              "shortDescription": {
+                "text": "allOf member added"
+              },
+              "fullDescription": {
+                "text": "Requests: extra constraints apply. Responses: more guaranteed content. Request side: breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "allof-member-removed",
+              "name": "AllofMemberRemoved",
+              "shortDescription": {
+                "text": "allOf member removed"
+              },
+              "fullDescription": {
+                "text": "Requests: fewer constraints. Responses: content clients relied on may be gone. Request side: non-breaking. Response side: breaking."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "composition-changed",
+              "name": "CompositionChanged",
+              "shortDescription": {
+                "text": "Composition keyword added or removed"
+              },
+              "fullDescription": {
+                "text": "Switching a schema to or from oneOf/anyOf/allOf changes its shape in ways this tool does not model."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "default-changed",
+              "name": "DefaultChanged",
+              "shortDescription": {
+                "text": "Default value changed"
+              },
+              "fullDescription": {
+                "text": "Requests: clients that omit the field get different behavior. Request side: potentially-breaking. Response side: non-breaking."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "schemas",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "security-added",
+              "name": "SecurityAdded",
+              "shortDescription": {
+                "text": "Authentication now required"
+              },
+              "fullDescription": {
+                "text": "Unauthenticated clients are rejected."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "security",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "security-removed",
+              "name": "SecurityRemoved",
+              "shortDescription": {
+                "text": "Authentication no longer required"
+              },
+              "fullDescription": {
+                "text": "Authenticated clients keep working."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "security",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "security-alternative-removed",
+              "name": "SecurityAlternativeRemoved",
+              "shortDescription": {
+                "text": "Security alternative removed"
+              },
+              "fullDescription": {
+                "text": "Clients authenticating that way are rejected."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "security",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "security-alternative-added",
+              "name": "SecurityAlternativeAdded",
+              "shortDescription": {
+                "text": "Security alternative added"
+              },
+              "fullDescription": {
+                "text": "New way to authenticate."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "security",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "security-scope-added",
+              "name": "SecurityScopeAdded",
+              "shortDescription": {
+                "text": "OAuth scope added to a requirement"
+              },
+              "fullDescription": {
+                "text": "Tokens issued with the old scopes are rejected."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "security",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "security-scope-removed",
+              "name": "SecurityScopeRemoved",
+              "shortDescription": {
+                "text": "OAuth scope removed from a requirement"
+              },
+              "fullDescription": {
+                "text": "Old tokens still have enough scopes."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "security",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "security-scheme-removed",
+              "name": "SecuritySchemeRemoved",
+              "shortDescription": {
+                "text": "Security scheme removed"
+              },
+              "fullDescription": {
+                "text": "Operations that used it change; see the per-operation findings."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "security",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "security-scheme-added",
+              "name": "SecuritySchemeAdded",
+              "shortDescription": {
+                "text": "Security scheme added"
+              },
+              "fullDescription": {
+                "text": "Declaration only."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "security",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            },
+            {
+              "id": "security-scheme-changed",
+              "name": "SecuritySchemeChanged",
+              "shortDescription": {
+                "text": "Security scheme changed (type, location, name, flows)"
+              },
+              "fullDescription": {
+                "text": "Clients send credentials the old way."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "security",
+                "requestSeverity": "breaking",
+                "responseSeverity": "breaking"
+              }
+            },
+            {
+              "id": "server-removed",
+              "name": "ServerRemoved",
+              "shortDescription": {
+                "text": "Server removed"
+              },
+              "fullDescription": {
+                "text": "Clients pointed at that base URL stop working."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "servers",
+                "requestSeverity": "potentially-breaking",
+                "responseSeverity": "potentially-breaking"
+              }
+            },
+            {
+              "id": "server-added",
+              "name": "ServerAdded",
+              "shortDescription": {
+                "text": "Server added"
+              },
+              "fullDescription": {
+                "text": "New base URL; existing clients are unaffected."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "servers",
+                "requestSeverity": "non-breaking",
+                "responseSeverity": "non-breaking"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "operation-removed",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "DELETE /books/{id}: Operation DELETE /books/{id} was removed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "2e639cf72076c2e2"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": null,
+            "context": "DELETE /books/{id}",
+            "old": "/paths/~1books~1{id}/delete",
+            "new": null
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 83
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books~1{id}/delete",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "constraint-tightened",
+          "ruleIndex": 44,
+          "level": "error",
+          "message": {
+            "text": "GET /books: query parameter 'limit': maximum tightened from <= 100 to <= 50."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "ea37c07911aa9f0d"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "request",
+            "context": "GET /books",
+            "old": "/paths/~1books/get/parameters/1/schema",
+            "new": "/paths/~1books/get/parameters/1/schema"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/get/parameters/1/schema",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/get/parameters/1/schema",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "enum-value-removed",
+          "ruleIndex": 38,
+          "level": "error",
+          "message": {
+            "text": "GET /books: query parameter 'genre': enum values removed: \"science\"."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "0e9e965209db4a8d"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "request",
+            "context": "GET /books",
+            "old": "/paths/~1books/get/parameters/0/schema",
+            "new": "/paths/~1books/get/parameters/0/schema"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/get/parameters/0/schema",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/get/parameters/0/schema",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "nullable-added",
+          "ruleIndex": 30,
+          "level": "error",
+          "message": {
+            "text": "GET /books: response 200 [application/json][].pages: null is now allowed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "2d082bcd4236858b"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "response",
+            "context": "GET /books",
+            "old": "/components/schemas/Book/properties/pages",
+            "new": "/components/schemas/Book/properties/pages"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 170
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/pages",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 158
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/pages",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "param-location-changed",
+          "ruleIndex": 11,
+          "level": "error",
+          "message": {
+            "text": "GET /books: Parameter 'X-Trace-Id' moved from header to query."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "8fff93c87c31a19b"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "request",
+            "context": "GET /books",
+            "old": "/components/parameters/TraceId",
+            "new": "/paths/~1books/get/parameters/2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/get/parameters/2",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 134
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/parameters/TraceId",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "property-removed",
+          "ruleIndex": 32,
+          "level": "error",
+          "message": {
+            "text": "GET /books: response 200 [application/json][]: property 'isbn10' was removed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "61cb9eb464bd42e1"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "response",
+            "context": "GET /books",
+            "old": "/components/schemas/Book/properties/isbn10",
+            "new": "/components/schemas/Book/properties"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 162
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 153
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/isbn10",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "suppressions": [
+            {
+              "kind": "external",
+              "justification": "isbn10 was never populated in production; removal announced in the 1.9 release notes (until 2027-06-30)"
+            }
+          ]
+        },
+        {
+          "ruleId": "nullable-added",
+          "ruleIndex": 30,
+          "level": "error",
+          "message": {
+            "text": "GET /books/{bookId}: response 200 [application/json].pages: null is now allowed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "679eb5dbf748d81b"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "response",
+            "context": "GET /books/{bookId}",
+            "old": "/components/schemas/Book/properties/pages",
+            "new": "/components/schemas/Book/properties/pages"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 170
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/pages",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 158
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/pages",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "property-removed",
+          "ruleIndex": 32,
+          "level": "error",
+          "message": {
+            "text": "GET /books/{bookId}: response 200 [application/json]: property 'isbn10' was removed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "f6ac3f697601a342"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "response",
+            "context": "GET /books/{bookId}",
+            "old": "/components/schemas/Book/properties/isbn10",
+            "new": "/components/schemas/Book/properties"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 162
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 153
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/isbn10",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "suppressions": [
+            {
+              "kind": "external",
+              "justification": "isbn10 was never populated in production; removal announced in the 1.9 release notes (until 2027-06-30)"
+            }
+          ]
+        },
+        {
+          "ruleId": "constraint-tightened",
+          "ruleIndex": 44,
+          "level": "error",
+          "message": {
+            "text": "POST /books: request body [application/json].title: maxLength lowered from 200 to 120."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "df2ac90ab2ed2cbd"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "request",
+            "context": "POST /books",
+            "old": "/components/schemas/BookInput/properties/title",
+            "new": "/components/schemas/BookInput/properties/title"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 182
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/BookInput/properties/title",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 168
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/BookInput/properties/title",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "nullable-added",
+          "ruleIndex": 30,
+          "level": "error",
+          "message": {
+            "text": "POST /books: response 201 [application/json].pages: null is now allowed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "c4c49e6fb339aec1"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "response",
+            "context": "POST /books",
+            "old": "/components/schemas/Book/properties/pages",
+            "new": "/components/schemas/Book/properties/pages"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 170
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/pages",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 158
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/pages",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "property-removed",
+          "ruleIndex": 32,
+          "level": "error",
+          "message": {
+            "text": "POST /books: response 201 [application/json]: property 'isbn10' was removed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "c2dfc7cb1529b9b2"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "response",
+            "context": "POST /books",
+            "old": "/components/schemas/Book/properties/isbn10",
+            "new": "/components/schemas/Book/properties"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 162
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 153
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/isbn10",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "request-media-type-removed",
+          "ruleIndex": 18,
+          "level": "error",
+          "message": {
+            "text": "POST /books: Request media type application/xml was removed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "804556fbe87769b3"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "request",
+            "context": "POST /books",
+            "old": "/paths/~1books/post/requestBody/content/application~1xml",
+            "new": null
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/post/requestBody/content/application~1xml",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "request-property-added-required",
+          "ruleIndex": 34,
+          "level": "error",
+          "message": {
+            "text": "POST /books: request body [application/json]: required property 'language' was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "b43e526cf68d8b7d"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "request",
+            "context": "POST /books",
+            "old": "/components/schemas/BookInput/properties",
+            "new": "/components/schemas/BookInput/properties/language"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 187
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/BookInput/properties/language",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 167
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/BookInput/properties",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "constraint-tightened",
+          "ruleIndex": 44,
+          "level": "error",
+          "message": {
+            "text": "POST /loans: request body [application/json].days: maximum tightened from <= 28 to <= 21."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "08d828436559c473"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "request",
+            "context": "POST /loans",
+            "old": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/days",
+            "new": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/days"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 101
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/days",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 101
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/days",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "request-property-added-required",
+          "ruleIndex": 34,
+          "level": "error",
+          "message": {
+            "text": "POST /loans: request body [application/json]: required property 'memberId' was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "67bedc6954bb1b4e"
+          },
+          "properties": {
+            "severity": "breaking",
+            "side": "request",
+            "context": "POST /loans",
+            "old": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties",
+            "new": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/memberId"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 99
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/memberId",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 98
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "enum-value-added",
+          "ruleIndex": 37,
+          "level": "warning",
+          "message": {
+            "text": "GET /books: response 200 [application/json][].status: enum values added: \"lost\"."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "6ffd5b5aa54ef3f2"
+          },
+          "properties": {
+            "severity": "potentially-breaking",
+            "side": "response",
+            "context": "GET /books",
+            "old": "/components/schemas/Book/properties/status",
+            "new": "/components/schemas/Book/properties/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 167
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/status",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 155
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/status",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "enum-value-added",
+          "ruleIndex": 37,
+          "level": "warning",
+          "message": {
+            "text": "GET /books/{bookId}: response 200 [application/json].status: enum values added: \"lost\"."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "8ca356d635d8b155"
+          },
+          "properties": {
+            "severity": "potentially-breaking",
+            "side": "response",
+            "context": "GET /books/{bookId}",
+            "old": "/components/schemas/Book/properties/status",
+            "new": "/components/schemas/Book/properties/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 167
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/status",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 155
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/status",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "response-header-removed",
+          "ruleIndex": 26,
+          "level": "warning",
+          "message": {
+            "text": "GET /books/{bookId}: Response 200 header ETag was removed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "00326bbb3cc93e95"
+          },
+          "properties": {
+            "severity": "potentially-breaking",
+            "side": "response",
+            "context": "GET /books/{bookId}",
+            "old": "/paths/~1books~1{id}/get/responses/200/headers/ETag",
+            "new": null
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 74
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books~1{id}/get/responses/200/headers/ETag",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "enum-value-added",
+          "ruleIndex": 37,
+          "level": "warning",
+          "message": {
+            "text": "POST /books: response 201 [application/json].status: enum values added: \"lost\"."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "43979ee95f01c398"
+          },
+          "properties": {
+            "severity": "potentially-breaking",
+            "side": "response",
+            "context": "POST /books",
+            "old": "/components/schemas/Book/properties/status",
+            "new": "/components/schemas/Book/properties/status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 167
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/status",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 155
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/status",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "operation-id-changed",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "POST /books: operationId changed from 'createBook' to 'addBook'."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "c2a72ab94c077e1a"
+          },
+          "properties": {
+            "severity": "potentially-breaking",
+            "side": null,
+            "context": "POST /books",
+            "old": "/paths/~1books/post/operationId",
+            "new": "/paths/~1books/post/operationId"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/post/operationId",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/post/operationId",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "server-removed",
+          "ruleIndex": 64,
+          "level": "warning",
+          "message": {
+            "text": "servers: Server https://api.example.com/v1 was removed."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "21f5a2882a066f95"
+          },
+          "properties": {
+            "severity": "potentially-breaking",
+            "side": null,
+            "context": "servers",
+            "old": "/servers/0",
+            "new": null
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/servers/0",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "path-added",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "/members/{memberId}/holds: Path /members/{memberId}/holds was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "fe0177944c74bdd0"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": null,
+            "context": "/members/{memberId}/holds",
+            "old": null,
+            "new": "/paths/~1members~1{memberId}~1holds"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 133
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1members~1{memberId}~1holds",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "param-added-optional",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "GET /books: Optional query parameter 'sort' was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "d3c07dbabc488902"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": "request",
+            "context": "GET /books",
+            "old": null,
+            "new": "/paths/~1books/get/parameters/3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/get/parameters/3",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "property-added",
+          "ruleIndex": 33,
+          "level": "note",
+          "message": {
+            "text": "GET /books: response 200 [application/json][]: property 'subtitle' was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "110ba1009e2ae808"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": "response",
+            "context": "GET /books",
+            "old": "/components/schemas/Book/properties",
+            "new": "/components/schemas/Book/properties/subtitle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 172
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/subtitle",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 148
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "security-alternative-added",
+          "ruleIndex": 58,
+          "level": "note",
+          "message": {
+            "text": "GET /books: Security alternative oauth was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "41ca4f98172d19ed"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": null,
+            "context": "GET /books",
+            "old": "/security",
+            "new": "/security"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "property-added",
+          "ruleIndex": 33,
+          "level": "note",
+          "message": {
+            "text": "GET /books/{bookId}: response 200 [application/json]: property 'subtitle' was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "a60794d0268099d7"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": "response",
+            "context": "GET /books/{bookId}",
+            "old": "/components/schemas/Book/properties",
+            "new": "/components/schemas/Book/properties/subtitle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 172
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/subtitle",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 148
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "security-alternative-added",
+          "ruleIndex": 58,
+          "level": "note",
+          "message": {
+            "text": "GET /books/{bookId}: Security alternative oauth was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "245fe2964de2a88d"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": null,
+            "context": "GET /books/{bookId}",
+            "old": "/security",
+            "new": "/security"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "operation-deprecated",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "GET /members/{memberId}/fines: Operation is now deprecated."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "3f1c420565ce2e4f"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": null,
+            "context": "GET /members/{memberId}/fines",
+            "old": "/paths/~1members~1{memberId}~1fines/get",
+            "new": "/paths/~1members~1{memberId}~1fines/get/deprecated"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 117
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1members~1{memberId}~1fines/get/deprecated",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 115
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1members~1{memberId}~1fines/get",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "security-alternative-added",
+          "ruleIndex": 58,
+          "level": "note",
+          "message": {
+            "text": "GET /members/{memberId}/fines: Security alternative oauth was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "0de4c7b66e62af50"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": null,
+            "context": "GET /members/{memberId}/fines",
+            "old": "/security",
+            "new": "/security"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "property-added",
+          "ruleIndex": 33,
+          "level": "note",
+          "message": {
+            "text": "POST /books: response 201 [application/json]: property 'subtitle' was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "7a58246011273a4e"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": "response",
+            "context": "POST /books",
+            "old": "/components/schemas/Book/properties",
+            "new": "/components/schemas/Book/properties/subtitle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 172
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties/subtitle",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 148
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/schemas/Book/properties",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "response-error-status-added",
+          "ruleIndex": 23,
+          "level": "note",
+          "message": {
+            "text": "POST /books: Response 409 was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "1b819c11c09a9f63"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": "response",
+            "context": "POST /books",
+            "old": null,
+            "new": "/paths/~1books/post/responses/409"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 66
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1books/post/responses/409",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "security-alternative-added",
+          "ruleIndex": 58,
+          "level": "note",
+          "message": {
+            "text": "POST /books: Security alternative oauth was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "cef48f2a62100c24"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": null,
+            "context": "POST /books",
+            "old": "/security",
+            "new": "/security"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "constraint-loosened",
+          "ruleIndex": 45,
+          "level": "note",
+          "message": {
+            "text": "POST /loans: request body [application/json].note: maxLength raised from 500 to 1000."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "76c10f91f9a57267"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": "request",
+            "context": "POST /loans",
+            "old": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/note",
+            "new": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/note"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 104
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/note",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 104
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1loans/post/requestBody/content/application~1json/schema/properties/note",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "security-alternative-added",
+          "ruleIndex": 58,
+          "level": "note",
+          "message": {
+            "text": "POST /loans: Security alternative oauth was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "84ba67580e37c180"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": null,
+            "context": "POST /loans",
+            "old": "/security",
+            "new": "/security"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "old spec"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/old.yaml"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/security",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "security-scheme-added",
+          "ruleIndex": 62,
+          "level": "note",
+          "message": {
+            "text": "components.securitySchemes: Security scheme 'oauth' was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "48cbec764aaf81e4"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": null,
+            "context": "components.securitySchemes",
+            "old": null,
+            "new": "/components/securitySchemes/oauth"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 151
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/securitySchemes/oauth",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "server-added",
+          "ruleIndex": 65,
+          "level": "note",
+          "message": {
+            "text": "servers: Server https://api.example.com/v2 was added."
+          },
+          "partialFingerprints": {
+            "openapiDiff/v1": "2fd8c592a607ca04"
+          },
+          "properties": {
+            "severity": "non-breaking",
+            "side": null,
+            "context": "servers",
+            "old": null,
+            "new": "/servers/0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/new.yaml"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/servers/0",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

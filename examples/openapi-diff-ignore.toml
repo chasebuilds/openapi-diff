@@ -1,0 +1,8 @@
+# Waivers for the Lantern Library example. Every waiver needs a reason and an expiry date.
+
+[[waive]]
+rule = "property-removed"
+context = "GET /books*"
+pointer = "/components/schemas/Book/properties/isbn10"
+reason = "isbn10 was never populated in production; removal announced in the 1.9 release notes"
+expires = 2027-06-30
