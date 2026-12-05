@@ -252,6 +252,11 @@ CI runs ruff and pytest on Ubuntu and Windows with Python 3.11 and 3.14.
 - OpenAPI Specification 3.1.0: https://spec.openapis.org/oas/v3.1.0.html (parameter style defaults, ignored header names, Reference Object vs Schema Object `$ref` siblings)
 - OpenAPI Specification 3.0.3: https://spec.openapis.org/oas/v3.0.3.html (`nullable`, `readOnly`/`writeOnly`, Reference Object)
 
+## Related projects
+
+- [sbom-diff](https://github.com/chasebuilds/sbom-diff): SBOM comparison
+- [doc-diff](https://github.com/chasebuilds/doc-diff): document comparison
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
